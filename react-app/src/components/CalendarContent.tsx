@@ -15,11 +15,14 @@ const MonthContainer = styled('div')`
 export const CalendarContent = () => {
   const variant = useVariant();
   const { localeKey, calendarKey, year, month } = useNavigateCalendar();
-  const { isLoading, data } = useRomcal(calendarKey, localeKey, year);
+  const { isLoading, isError, data } = useRomcal(calendarKey, localeKey, year);
   const currentMonth = useMemo(() => data?.[month] ?? [], [data, month]);
 
   if (isLoading) {
     return <LoadingIndicator />;
+  }
+  if (isError) {
+    return <p role="alert">Could not load this calendar. Reload the page or choose another calendar.</p>;
   }
 
   return (

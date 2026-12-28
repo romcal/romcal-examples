@@ -1,24 +1,14 @@
-import { useMemo } from 'react';
-import { type LiturgicalCalendar, Romcal, type LiturgicalDay, type BaseRomcalBundle } from 'romcal';
-import { camelCase, upperFirst } from 'lodash';
-import { CALENDARS } from '../constants/calendars';
+import { Romcal, type LiturgicalDay } from 'romcal';
+import { loadCalendar } from '../constants/calendars';
 import { useQuery } from '@tanstack/react-query';
 
 export type MonthlyData = Record<number, LiturgicalDay[][]>;
 
-const lazyLoad = async (pkgName: string): Promise<Record<string, BaseRomcalBundle>> => {
-  return CALENDARS[pkgName]();
-};
-
 const romcalQuery = async (calendarKey: string, localeKey: string, year: number): Promise<MonthlyData> => {
-  const index = Object.keys(CALENDARS).indexOf(calendarKey);
-  if (index === -1) throw new Error(`Calendar ${calendarKey} not found`);
-
-  const bundle = await lazyLoad(calendarKey);
-  const localizedCalendar = bundle[`${calendarKey}_${localeKey}`];
+  const localizedCalendar = await loadCalendar(calendarKey, localeKey);
 
   const romcal = new Romcal({ localizedCalendar });
-  const data = (await romcal.generateCalendar(year).then(Object.values)) as LiturgicalCalendar;
+  const data = await romcal.generateCalendar(year);
 
   return Object.values(data).reduce<MonthlyData>(
     (acc, days) => {
@@ -32,14 +22,9 @@ const romcalQuery = async (calendarKey: string, localeKey: string, year: number)
 };
 
 export const useRomcal = (calendarKey: string, localeKey: string, year: number) => {
-  const formattedCalendarKey = useMemo(
-    () => calendarKey.split('_').map(camelCase).map(upperFirst).join('_'),
-    [calendarKey]
-  );
-  const formattedLocaleKey = useMemo(() => upperFirst(camelCase(localeKey)), [localeKey]);
-
   return useQuery({
-    queryKey: [formattedCalendarKey, formattedLocaleKey, year],
-    queryFn: () => romcalQuery(formattedCalendarKey, formattedLocaleKey, year),
+    queryKey: [calendarKey, localeKey, year],
+    queryFn: () => romcalQuery(calendarKey, localeKey, year),
+    retry: false,
   });
 };
