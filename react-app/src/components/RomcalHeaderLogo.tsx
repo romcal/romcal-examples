@@ -1,4 +1,7 @@
 import { styled } from '@mui/material/styles';
+import { Link } from 'react-router';
+
+import { assetUrl } from '../utils/assetUrl';
 
 const Logo = styled('img')`
   max-height: 60px;
@@ -6,7 +9,7 @@ const Logo = styled('img')`
 `;
 
 export const RomcalHeaderLogo = () => (
-  <a href="/">
-    <Logo src="/romcal-logo.png" alt="Romcal" />
-  </a>
+  <Link to="/">
+    <Logo src={assetUrl('romcal-logo.png')} alt="Romcal" />
+  </Link>
 );

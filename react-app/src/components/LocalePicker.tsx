@@ -14,10 +14,10 @@ export const LocalePicker = () => {
   return (
     <Box sx={{ minWidth: 120 }}>
       <FormControl fullWidth>
-        <InputLabel variant="standard" htmlFor="uncontrolled-native">
+        <InputLabel variant="standard" htmlFor="locale">
           Locale
         </InputLabel>
-        <NativeSelect id="calendar" value={localeKey} onChange={handleChange}>
+        <NativeSelect id="locale" value={localeKey} onChange={handleChange}>
           {Romcal.LOCALE_IDS.map((key) => (
             <option key={key} value={key}>
               {key}

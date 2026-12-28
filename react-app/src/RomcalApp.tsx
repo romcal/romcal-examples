@@ -49,18 +49,22 @@ export const RomcalApp: FC = () => {
         <AppContainer maxWidth="md" fixed>
           <Header />
           <Headline />
-          <Routes>
-            <Route
-              path="/*"
-              element={
-                <Navigate
-                  to={`/calendar/${DEFAULT_LOCALE}/${DEFAULT_CALENDAR}/${currentYear}/${currentMonth}`}
-                  replace
-                />
-              }
-            />
-            <Route path="/calendar/:localeKey/:calendarKey/:year/:month" element={<Calendar />} />
-          </Routes>
+          {DEFAULT_CALENDAR ? (
+            <Routes>
+              <Route
+                path="/*"
+                element={
+                  <Navigate
+                    to={`/calendar/${DEFAULT_LOCALE}/${DEFAULT_CALENDAR}/${currentYear}/${currentMonth}`}
+                    replace
+                  />
+                }
+              />
+              <Route path="/calendar/:localeKey/:calendarKey/:year/:month" element={<Calendar />} />
+            </Routes>
+          ) : (
+            <p role="status">No calendars are installed.</p>
+          )}
           <RomcalVersion />
         </AppContainer>
       </ThemeProvider>

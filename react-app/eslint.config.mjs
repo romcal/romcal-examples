@@ -11,8 +11,8 @@ import reactHooks from 'eslint-plugin-react-hooks';
 
 export default tseslint.config(
   eslint.configs.recommended,
+  { ignores: ['dist/', 'build/'] },
   {
-    ignores: ['dist/', 'build/'],
     settings: {
       react: {
         version: '19',

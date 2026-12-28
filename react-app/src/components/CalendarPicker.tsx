@@ -1,7 +1,6 @@
 import type React from 'react';
 import { Box, capitalize, FormControl, InputLabel, NativeSelect } from '@mui/material';
-import { Romcal } from 'romcal';
-import { kebabCase } from 'lodash';
+import { CALENDARS } from '../constants/calendars';
 
 import { useNavigateCalendar } from '../hooks/useNavigateCalendar.hook';
 
@@ -25,13 +24,13 @@ export const CalendarPicker = () => {
   return (
     <Box sx={{ minWidth: 120, marginRight: 2 }}>
       <FormControl fullWidth>
-        <InputLabel variant="standard" htmlFor="uncontrolled-native">
+        <InputLabel variant="standard" htmlFor="calendar">
           Calendar
         </InputLabel>
         <NativeSelect id="calendar" value={calendarKey} onChange={handleChange}>
-          {Romcal.CALENDAR_VAR_NAMES.map((key) => (
-            <option key={key} value={key.split('_').map(kebabCase).join('_')}>
-              {toHumanName(key)}
+          {CALENDARS.map(({ key, name }) => (
+            <option key={key} value={key}>
+              {toHumanName(name)}
             </option>
           ))}
         </NativeSelect>
